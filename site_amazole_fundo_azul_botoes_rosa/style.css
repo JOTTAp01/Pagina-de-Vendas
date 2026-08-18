@@ -1,0 +1,1473 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+
+    --cyan: #19c4d0;
+    --cyan-dark: #087f8a;
+    --cyan-light: #dff8fa;
+
+    --pink: #e92b9c;
+    --pink-dark: #bd1478;
+    --pink-light: #ffe2f3;
+
+    --dark: #17252a;
+    --text: #26353a;
+    --muted: #727d80;
+
+    --white: #ffffff;
+    --background: #f8fcfc;
+
+    --line: #dcebed;
+}
+
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+body {
+
+    font-family: "DM Sans", sans-serif;
+
+    background:
+        linear-gradient(
+            180deg,
+            #ffffff 0%,
+            #f8fcfc 100%
+        );
+
+    color: var(--text);
+
+    line-height: 1.6;
+}
+
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.header {
+
+    height: 76px;
+
+    padding: 0 6%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 100;
+
+    background:
+        rgba(255,255,255,.94);
+
+    backdrop-filter: blur(15px);
+
+    border-bottom:
+        1px solid var(--line);
+}
+
+
+.logo {
+
+    font-weight: 800;
+
+    font-size: 1.35rem;
+
+    letter-spacing: .18em;
+
+    color: var(--cyan-dark);
+}
+
+
+.nav {
+
+    display: flex;
+
+    gap: 30px;
+
+    font-size: .9rem;
+
+    font-weight: 600;
+}
+
+
+.nav a:hover {
+
+    color: var(--pink);
+}
+
+
+.header-cta {
+
+    padding: 11px 22px;
+
+    border-radius: 999px;
+
+    color: white;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--cyan-dark),
+            var(--cyan)
+        );
+
+    font-size: .82rem;
+
+    font-weight: 700;
+}
+
+
+.menu-btn {
+
+    display: none;
+
+    border: 0;
+
+    background: transparent;
+
+    font-size: 1.5rem;
+
+    cursor: pointer;
+}
+
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+
+    min-height: 700px;
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    padding: 90px 9%;
+
+    overflow: hidden;
+
+    background-image:
+        url("./imagens/fundo.png");
+
+    background-size: cover;
+
+    background-position: center;
+
+    color: white;
+}
+
+
+/*
+    Camada para melhorar a leitura
+    do texto sobre a imagem.
+*/
+
+.hero-overlay {
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(8, 50, 56, .92) 0%,
+            rgba(8, 50, 56, .72) 45%,
+            rgba(8, 50, 56, .20) 100%
+        );
+}
+
+
+.hero-content {
+
+    position: relative;
+
+    z-index: 2;
+
+    max-width: 720px;
+}
+
+
+.eyebrow {
+
+    display: inline-block;
+
+    margin-bottom: 16px;
+
+    font-size: .73rem;
+
+    font-weight: 800;
+
+    letter-spacing: .2em;
+
+    color: var(--cyan);
+}
+
+
+.hero h1 {
+
+    max-width: 700px;
+
+    font-family:
+        "Playfair Display",
+        serif;
+
+    font-size:
+        clamp(3rem, 6vw, 5.4rem);
+
+    line-height: 1.08;
+
+    margin-bottom: 25px;
+}
+
+
+.hero p {
+
+    max-width: 590px;
+
+    color: #e7f8fa;
+
+    font-size: 1.08rem;
+}
+
+
+.hero-actions {
+
+    display: flex;
+
+    gap: 24px;
+
+    align-items: center;
+
+    margin-top: 34px;
+}
+
+
+.btn {
+
+    min-height: 52px;
+
+    padding: 0 28px;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 999px;
+
+    font-weight: 800;
+
+    transition:
+        .2s ease;
+}
+
+
+.btn:hover {
+
+    transform:
+        translateY(-3px);
+
+    box-shadow:
+        0 15px 30px
+        rgba(0,0,0,.15);
+}
+
+
+.btn-primary {
+
+    color: white;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--pink-dark),
+            var(--pink)
+        );
+}
+
+
+.text-link {
+
+    font-weight: 700;
+
+    color: white;
+}
+
+
+.trust-row {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 16px 24px;
+
+    margin-top: 35px;
+
+    color: #e4f8fa;
+
+    font-size: .82rem;
+}
+
+
+/* =========================
+   SECTIONS
+========================= */
+
+.section {
+
+    padding: 110px 9%;
+}
+
+
+.intro {
+
+    display: grid;
+
+    grid-template-columns:
+        .9fr 1.1fr;
+
+    gap: 100px;
+
+    align-items: center;
+}
+
+
+.section-image {
+
+    min-height: 500px;
+
+    display: grid;
+
+    place-items: center;
+
+    border-radius: 35px;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--cyan-light),
+            #ffffff
+        );
+
+    border:
+        1px solid var(--line);
+}
+
+
+.product-real-image {
+
+    width: 90%;
+
+    max-width: 520px;
+
+    display: block;
+
+    object-fit: contain;
+
+    border-radius: 25px;
+}
+
+
+.section-copy {
+
+    max-width: 610px;
+}
+
+
+.section-copy h2,
+.section-heading h2,
+.final-cta h2 {
+
+    font-family:
+        "Playfair Display",
+        serif;
+
+    line-height: 1.1;
+
+    font-size:
+        clamp(2.4rem, 4vw, 4rem);
+
+    margin-bottom: 24px;
+}
+
+
+.section-copy p {
+
+    color: var(--muted);
+
+    margin-bottom: 15px;
+}
+
+
+.btn-dark {
+
+    color: white;
+
+    background:
+        var(--dark);
+
+    margin-top: 20px;
+}
+
+
+/* =========================
+   BENEFÍCIOS
+========================= */
+
+.benefits {
+
+    background:
+        linear-gradient(
+            135deg,
+            #ecfbfc,
+            #fff0f8
+        );
+}
+
+
+.section-heading {
+
+    max-width: 700px;
+
+    margin-bottom: 55px;
+}
+
+
+.section-heading > p {
+
+    color: var(--muted);
+}
+
+
+.benefit-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 18px;
+}
+
+
+.benefit-card {
+
+    min-height: 235px;
+
+    padding: 30px;
+
+    border:
+        1px solid var(--line);
+
+    border-radius: 24px;
+
+    background:
+        rgba(255,255,255,.92);
+
+    transition:
+        .2s ease;
+}
+
+
+.benefit-card:hover {
+
+    transform:
+        translateY(-5px);
+
+    border-color:
+        var(--cyan);
+}
+
+
+.icon {
+
+    width: 48px;
+
+    height: 48px;
+
+    display: grid;
+
+    place-items: center;
+
+    margin-bottom: 24px;
+
+    border-radius: 50%;
+
+    color: var(--pink);
+
+    background:
+        var(--pink-light);
+
+    font-size: 1.3rem;
+}
+
+
+.benefit-card h3 {
+
+    margin-bottom: 9px;
+
+    font-size: 1.15rem;
+}
+
+
+.benefit-card p {
+
+    color: var(--muted);
+
+    font-size: .92rem;
+}
+
+
+/* =========================
+   COMO USAR
+========================= */
+
+.steps {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 50px;
+}
+
+
+.step {
+
+    border-top:
+        2px solid var(--cyan);
+
+    padding-top: 25px;
+}
+
+
+.step > span {
+
+    color: var(--pink);
+
+    font-weight: 800;
+
+    font-size: .82rem;
+}
+
+
+.step h3 {
+
+    margin-top: 18px;
+
+    margin-bottom: 9px;
+}
+
+
+.step p {
+
+    color: var(--muted);
+
+    font-size: .92rem;
+}
+
+
+/* =========================
+   OFERTAS
+========================= */
+
+.offers {
+
+    background:
+        linear-gradient(
+            135deg,
+            #063d44,
+            #087f8a
+        );
+
+    color: white;
+}
+
+
+.section-heading.light .eyebrow {
+
+    color: #75edf3;
+}
+
+
+.section-heading.light > p {
+
+    color: #d5f5f7;
+}
+
+
+.offer-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 20px;
+
+    align-items: stretch;
+}
+
+
+.offer-card {
+
+    position: relative;
+
+    padding: 25px 30px 30px;
+
+    color: var(--text);
+
+    border-radius: 28px;
+
+    background:
+        white;
+
+    border:
+        2px solid transparent;
+
+    transition:
+        .25s ease;
+}
+
+
+.offer-card:hover {
+
+    transform:
+        translateY(-6px);
+
+    border-color:
+        var(--cyan);
+}
+
+
+.offer-card.featured {
+
+    border-color:
+        var(--pink);
+
+    box-shadow:
+        0 25px 60px
+        rgba(0,0,0,.20);
+}
+
+
+.popular {
+
+    position: absolute;
+
+    top: 0;
+
+    left: 50%;
+
+    transform:
+        translate(-50%, -50%);
+
+    padding: 7px 17px;
+
+    border-radius: 999px;
+
+    background:
+        var(--pink);
+
+    color: white;
+
+    font-size: .68rem;
+
+    font-weight: 800;
+
+    white-space: nowrap;
+}
+
+
+/* =========================
+   IMAGENS DAS OFERTAS
+========================= */
+
+.offer-image {
+
+    width: 100%;
+
+    height: 210px;
+
+    margin-bottom: 20px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    overflow: hidden;
+
+    border-radius: 18px;
+
+    background:
+        #f5f7f7;
+}
+
+
+.offer-image img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: contain;
+
+    display: block;
+}
+
+
+.temporary-image-note {
+
+    margin-top: -10px;
+
+    margin-bottom: 14px;
+
+    text-align: center;
+
+    color: #999;
+
+    font-size: .68rem;
+}
+
+
+.offer-top {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin-bottom: 20px;
+}
+
+
+.offer-tag {
+
+    color:
+        var(--cyan-dark);
+
+    font-size: .68rem;
+
+    font-weight: 800;
+
+    letter-spacing: .15em;
+}
+
+
+.quantity {
+
+    color:
+        #d5dddd;
+
+    font-family:
+        "Playfair Display",
+        serif;
+
+    font-size: 2rem;
+}
+
+
+.offer-card h3 {
+
+    font-family:
+        "Playfair Display",
+        serif;
+
+    font-size: 2rem;
+}
+
+
+.offer-description {
+
+    min-height: 50px;
+
+    color: var(--muted);
+
+    margin-top: 7px;
+}
+
+
+.price {
+
+    margin: 25px 0;
+
+    color:
+        var(--pink-dark);
+
+    font-size: 2.35rem;
+
+    font-weight: 800;
+}
+
+
+.price small {
+
+    color: var(--muted);
+
+    font-size: .8rem;
+
+    font-weight: 500;
+}
+
+
+.btn-offer {
+
+    width: 100%;
+
+    color: white;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--pink-dark),
+            var(--pink)
+        );
+}
+
+
+.secure {
+
+    margin-top: 14px;
+
+    text-align: center;
+
+    color: var(--muted);
+
+    font-size: .72rem;
+}
+
+
+/* =========================
+   FAQ
+========================= */
+
+.faq {
+
+    max-width: 1000px;
+
+    margin: auto;
+}
+
+
+.faq-list {
+
+    border-top:
+        1px solid var(--line);
+}
+
+
+details {
+
+    padding: 24px 0;
+
+    border-bottom:
+        1px solid var(--line);
+}
+
+
+summary {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    cursor: pointer;
+
+    font-weight: 700;
+
+    list-style: none;
+}
+
+
+summary::after {
+
+    content: "+";
+
+    color: var(--pink);
+
+    font-size: 1.2rem;
+}
+
+
+details[open]
+summary::after {
+
+    content: "−";
+}
+
+
+details p {
+
+    padding-top: 14px;
+
+    color: var(--muted);
+}
+
+
+/* =========================
+   CTA FINAL
+========================= */
+
+.final-cta {
+
+    padding: 75px 9%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 40px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #087f8a,
+            #19c4d0
+        );
+
+    color: white;
+}
+
+
+.final-cta .eyebrow {
+
+    color: #d9ffff;
+}
+
+
+.final-cta h2 {
+
+    max-width: 700px;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer {
+
+    padding: 55px 9%;
+
+    display: grid;
+
+    grid-template-columns:
+        1fr auto;
+
+    gap: 30px;
+
+    background:
+        #10282d;
+
+    color: #d7e6e8;
+}
+
+
+.footer-logo {
+
+    color: var(--cyan);
+}
+
+
+.footer p {
+
+    max-width: 500px;
+
+    margin-top: 12px;
+
+    color: #8fa5a8;
+
+    font-size: .82rem;
+}
+
+
+.footer-links {
+
+    display: flex;
+
+    gap: 25px;
+
+    align-items: center;
+
+    font-size: .85rem;
+}
+
+
+.disclaimer {
+
+    grid-column:
+        1 / -1;
+
+    padding-top: 22px;
+
+    border-top:
+        1px solid
+        rgba(255,255,255,.1);
+}
+
+
+/* =========================
+   BOTÃO FLUTUANTE MOBILE
+========================= */
+
+.mobile-buy-bar {
+
+    display: none;
+}
+
+
+@media (max-width: 600px) {
+
+    .mobile-buy-bar {
+
+        position: fixed;
+
+        left: 12px;
+
+        right: 12px;
+
+        bottom: 12px;
+
+        z-index: 999;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: space-between;
+
+        gap: 12px;
+
+        padding:
+            10px 10px 10px 16px;
+
+        border-radius: 18px;
+
+        background:
+            rgba(16,40,45,.97);
+
+        box-shadow:
+            0 12px 35px
+            rgba(0,0,0,.25);
+    }
+
+
+    .mobile-buy-info {
+
+        display: flex;
+
+        flex-direction: column;
+    }
+
+
+    .mobile-buy-info span {
+
+        color: #ccecef;
+
+        font-size: .68rem;
+    }
+
+
+    .mobile-buy-info strong {
+
+        color: white;
+
+        font-size: .82rem;
+    }
+
+
+    .mobile-buy-btn {
+
+        min-height: 44px;
+
+        padding: 0 20px;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        border-radius: 12px;
+
+        color: white;
+
+        background:
+            var(--pink);
+
+        font-size: .78rem;
+
+        font-weight: 800;
+    }
+
+
+    .footer {
+
+        padding-bottom: 110px;
+    }
+}
+
+
+/* =========================
+   RESPONSIVIDADE
+========================= */
+
+@media (max-width: 980px) {
+
+    .nav,
+    .header-cta {
+
+        display: none;
+    }
+
+
+    .menu-btn {
+
+        display: block;
+    }
+
+
+    .intro {
+
+        grid-template-columns: 1fr;
+    }
+
+
+    .benefit-grid {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+
+    .offer-grid {
+
+        grid-template-columns: 1fr;
+
+        max-width: 550px;
+    }
+
+
+    .steps {
+
+        grid-template-columns: 1fr;
+    }
+
+
+    .final-cta {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .hero {
+
+        min-height: 650px;
+
+        padding:
+            70px 6%;
+
+        background-position:
+            65% center;
+    }
+
+
+    .hero-overlay {
+
+        background:
+            linear-gradient(
+                90deg,
+                rgba(8,50,56,.94),
+                rgba(8,50,56,.55)
+            );
+    }
+
+
+    .hero h1 {
+
+        font-size:
+            3rem;
+    }
+
+
+    .section {
+
+        padding:
+            70px 6%;
+    }
+
+
+    .section-image {
+
+        min-height: 390px;
+    }
+
+
+    .product-real-image {
+
+        width: 95%;
+    }
+
+
+    .benefit-grid {
+
+        grid-template-columns: 1fr;
+    }
+
+
+    .offer-image {
+
+        height: 170px;
+    }
+
+
+    .footer {
+
+        grid-template-columns: 1fr;
+
+        padding:
+            45px 6%;
+    }
+
+
+    .footer-links {
+
+        flex-wrap: wrap;
+    }
+}
+
+/* =========================
+   PARCELAMENTO
+========================= */
+
+.installment {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    margin: -5px 0 22px;
+    padding: 10px 15px;
+    background: #fff0f7;
+    border: 1px solid #f3b6d3;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.installment span {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #666;
+}
+
+.installment strong {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #c92878;
+}
+
+/* =========================
+   OFERTAS - SABONETES
+========================= */
+
+.soap-offers {
+    background: #ff4f9a;
+    color: var(--text);
+}
+
+.soap-offers .section-heading > p {
+    color: rgba(38,53,58,.78);
+}
+
+.soap-offers .eyebrow {
+    color: var(--cyan-dark);
+}
+
+.soap-offers .offer-card:hover {
+    border-color: var(--cyan-dark);
+}
+
+.soap-card .btn-offer {
+    background: linear-gradient(
+        90deg,
+        #063d44,
+        #087f8a
+    );
+}
+
+.soap-card .btn-offer:hover {
+    background: #063d44;
+}
+
+.soap-featured {
+    border-color: var(--cyan-dark);
+    box-shadow: 0 25px 60px rgba(6,61,68,.18);
+}
+
+.soap-popular {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 7px 17px;
+    border-radius: 999px;
+    background: #063d44;
+    color: white;
+    font-size: .68rem;
+    font-weight: 800;
+    white-space: nowrap;
+    z-index: 5;
+}
+
+
+/* =========================
+   POR QUE CONHECER AMAZOLÉ
+========================= */
+
+.daily-care {
+    background:
+        linear-gradient(
+            100deg,
+            #eefbfc 0%,
+            #ffffff 52%,
+            #fff0f7 100%
+        );
+}
+
+.daily-care-heading {
+    max-width: 720px;
+    margin-bottom: 52px;
+}
+
+.daily-care-heading h2 {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(2.8rem, 5vw, 4.8rem);
+    line-height: 1.08;
+    color: var(--text);
+    margin-top: 12px;
+}
+
+.daily-care-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.daily-care-card {
+    min-height: 190px;
+    padding: 24px;
+    border: 1px solid rgba(135, 171, 178, .38);
+    border-radius: 22px;
+    background: rgba(255,255,255,.82);
+}
+
+.daily-icon {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 20px;
+    border-radius: 50%;
+    background: var(--pink-light);
+    color: var(--pink);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.daily-care-card h3 {
+    margin-bottom: 7px;
+    font-size: 1rem;
+    color: var(--text);
+}
+
+.daily-care-card p {
+    color: var(--muted);
+    font-size: .84rem;
+    line-height: 1.65;
+}
+
+@media (max-width: 980px) {
+    .daily-care-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .daily-care-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .daily-care-heading h2 {
+        font-size: 2.8rem;
+    }
+}
+
+
+/* =========================
+   AJUSTE DE CORES
+   Fundo azul + botões rosa
+========================= */
+
+.soap-offers {
+    background: #174b55;
+}
+
+.soap-offers .section-heading,
+.soap-offers .section-heading h2,
+.soap-offers .section-heading p {
+    color: #ffffff;
+}
+
+.soap-offers .eyebrow {
+    color: #9edbe2;
+}
+
+.soap-card .btn-offer {
+    background: linear-gradient(90deg, #b91d69, #e3318a);
+    color: #ffffff;
+}
+
+.soap-card .btn-offer:hover {
+    background: #a6195d;
+}
+
+.soap-popular {
+    background: #e3318a;
+    color: #ffffff;
+}
